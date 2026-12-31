@@ -1,0 +1,6 @@
+name: MCQQBridge
+version: 1.0.0
+main: io.github.ppoottaatto.mcqqbridge.MCQQBridgePlugin
+api-version: '26.2'
+authors: [Assistant]
+description: 将 MC 聊天/进退服/成就/死亡消息写入 outbox JSON，供 AstrBot 桥接插件转发到 QQ 群
