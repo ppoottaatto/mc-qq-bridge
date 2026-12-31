@@ -1,0 +1,26 @@
+name: probe
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe PaperMC / Leaf maven availability
+        run: |
+          echo "=== paper-api metadata (tail) ==="
+          curl -sS -m 30 -o meta.xml -w "http=%{http_code}\n" https://repo.papermc.io/repository/maven-public/io/papermc/paper/paper-api/maven-metadata.xml || true
+          tail -c 400 meta.xml || true
+          echo
+          echo "=== versions containing 26 ==="
+          grep -o '<version>[^<]*</version>' meta.xml | grep -E '26\.' | tail -20 || true
+          echo "=== probe 26.3-R0.1-SNAPSHOT ==="
+          curl -sS -m 30 -o m26.xml -w "http=%{http_code}\n" https://repo.papermc.io/repository/maven-public/io/papermc/paper/paper-api/26.3-R0.1-SNAPSHOT/maven-metadata.xml || true
+          head -c 600 m26.xml || true
+          echo
+          echo "=== probe paper-api 1.21.1-R0.1-SNAPSHOT ==="
+          curl -sS -m 30 -o /dev/null -w "http=%{http_code}\n" https://repo.papermc.io/repository/maven-public/io/papermc/paper/paper-api/1.21.1-R0.1-SNAPSHOT/maven-metadata.xml || true
+          echo "=== leaf repo ==="
+          curl -sS -m 20 -o /dev/null -w "leaf releases http=%{http_code}\n" https://repo.leafmc.one/releases/cn/dreeam/leaf/leaf-api/maven-metadata.xml || true
+          curl -sS -m 20 -o /dev/null -w "leaf snapshots http=%{http_code}\n" https://repo.leafmc.one/snapshots/cn/dreeam/leaf/leaf-api/maven-metadata.xml || true
