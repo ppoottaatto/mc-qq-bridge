@@ -2,25 +2,21 @@ name: probe
 on:
   push:
     branches: [ main ]
+    paths:
+      - '.github/workflows/probe.yml'
   workflow_dispatch:
 jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Probe PaperMC / Leaf maven availability
+      - name: Probe paper-api 26.3 versions
         run: |
-          echo "=== paper-api metadata (tail) ==="
-          curl -sS -m 30 -o meta.xml -w "http=%{http_code}\n" https://repo.papermc.io/repository/maven-public/io/papermc/paper/paper-api/maven-metadata.xml || true
-          tail -c 400 meta.xml || true
-          echo
-          echo "=== versions containing 26 ==="
-          grep -o '<version>[^<]*</version>' meta.xml | grep -E '26\.' | tail -20 || true
-          echo "=== probe 26.3-R0.1-SNAPSHOT ==="
-          curl -sS -m 30 -o m26.xml -w "http=%{http_code}\n" https://repo.papermc.io/repository/maven-public/io/papermc/paper/paper-api/26.3-R0.1-SNAPSHOT/maven-metadata.xml || true
-          head -c 600 m26.xml || true
-          echo
-          echo "=== probe paper-api 1.21.1-R0.1-SNAPSHOT ==="
-          curl -sS -m 30 -o /dev/null -w "http=%{http_code}\n" https://repo.papermc.io/repository/maven-public/io/papermc/paper/paper-api/1.21.1-R0.1-SNAPSHOT/maven-metadata.xml || true
-          echo "=== leaf repo ==="
-          curl -sS -m 20 -o /dev/null -w "leaf releases http=%{http_code}\n" https://repo.leafmc.one/releases/cn/dreeam/leaf/leaf-api/maven-metadata.xml || true
-          curl -sS -m 20 -o /dev/null -w "leaf snapshots http=%{http_code}\n" https://repo.leafmc.one/snapshots/cn/dreeam/leaf/leaf-api/maven-metadata.xml || true
+          curl -sS -m 30 -o meta.xml https://repo.papermc.io/repository/maven-public/io/papermc/paper/paper-api/maven-metadata.xml
+          echo "=== 26.3 versions ==="
+          grep -o '<version>[^<]*</version>' meta.xml | grep -E '26\.3' | tail -40
+          echo "=== pom checks ==="
+          for v in 26.3.build.44-alpha 26.3.build.45-alpha 26.3.build.50-alpha; do
+            curl -sS -m 20 -o /dev/null -w "$v pom http=%{http_code}\n" "https://repo.papermc.io/repository/maven-public/io/papermc/paper/paper-api/$v/paper-api-$v.pom" || true
+          done
+          echo "=== latest 26.3 resolved ==="
+          grep -o '<version>[^<]*</version>' meta.xml | grep -E '26\.3' | tail -1
