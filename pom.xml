@@ -9,7 +9,21 @@
     <version>1.0.0</version>
     <packaging>jar</packaging>
     <name>MCQQBridge</name>
-    <description>Write MC chat/join/quit/advancement/death messages to outbox JSON for AstrBot bridge</description>
+    <description>Write MC chat/join/quit/advancement/death messages to an outbox JSON file for chat-platform bridges (e.g. QQ via AstrBot)</description>
+    <url>https://github.com/ppoottaatto/mc-qq-bridge</url>
+
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <id>ppoottaatto</id>
+        </developer>
+    </developers>
 
     <properties>
         <maven.compiler.release>25</maven.compiler.release>

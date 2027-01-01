@@ -10,8 +10,7 @@ import java.util.logging.Level;
 
 /**
  * MCQQBridge —— 把 Minecraft 服务端的聊天/进服/退服/成就/死亡消息写入 outbox JSON，
- * 供 AstrBot 的 astrbot_plugin_mc_bridge 桥接插件转发到 QQ 群。
- * 功能对应当 KubeJS 的 server_scripts/messagetoqq.js（不包含 /iteminhand 命令）。
+ * 供机器人侧读取器（如 AstrBot 的 astrbot_plugin_mc_bridge）转发到 QQ 群。
  */
 public final class MCQQBridgePlugin extends JavaPlugin {
 

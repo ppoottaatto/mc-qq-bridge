@@ -23,7 +23,7 @@ import java.util.logging.Level;
 
 /**
  * outbox JSON 写入器。
- * 格式与 KubeJS 版完全一致：{ "messages": [ { "text": "...", "time": 1700000000000 } ] }
+ * 文件格式：{ "messages": [ { "text": "...", "time": 1700000000000 } ] }
  * 单线程异步读-改-写，先写临时文件再原子替换，避免阻塞主线程或写出半个文件。
  */
 public final class OutboxWriter {

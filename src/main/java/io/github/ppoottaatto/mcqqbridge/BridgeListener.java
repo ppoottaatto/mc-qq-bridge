@@ -19,8 +19,7 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * 复现 KubeJS messagetoqq.js 的事件部分（不含 /iteminhand）：
- * 聊天、进服、退服、成就、死亡 → 写入 outbox JSON。
+ * 监听服务端事件（聊天、进服、退服、成就、死亡），格式化后写入 outbox JSON。
  */
 public final class BridgeListener implements Listener {
 
@@ -36,7 +35,7 @@ public final class BridgeListener implements Listener {
         this.outbox = outbox;
     }
 
-    // PlayerEvents.chat
+    // 聊天
     @EventHandler(priority = EventPriority.MONITOR)
     public void onChat(AsyncChatEvent event) {
         String message = PlainTextComponentSerializer.plainText().serialize(event.message());
@@ -47,19 +46,19 @@ public final class BridgeListener implements Listener {
         outbox.enqueue(PREFIX + name + ":" + message);
     }
 
-    // PlayerEvents.loggedIn
+    // 进服
     @EventHandler(priority = EventPriority.MONITOR)
     public void onJoin(PlayerJoinEvent event) {
         outbox.enqueue(PREFIX + event.getPlayer().getName() + " 加入了游戏");
     }
 
-    // PlayerEvents.loggedOut
+    // 退服
     @EventHandler(priority = EventPriority.MONITOR)
     public void onQuit(PlayerQuitEvent event) {
         outbox.enqueue(PREFIX + event.getPlayer().getName() + " 离开了游戏");
     }
 
-    // PlayerEvents.advancement
+    // 成就
     @EventHandler(priority = EventPriority.MONITOR)
     public void onAdvancement(PlayerAdvancementDoneEvent event) {
         Advancement adv = event.getAdvancement();
@@ -105,7 +104,7 @@ public final class BridgeListener implements Listener {
         outbox.enqueue(PREFIX + playerName + " 完成了成就：" + advName);
     }
 
-    // EntityEvents.death('minecraft:player')
+    // 玩家死亡
     @EventHandler(priority = EventPriority.MONITOR)
     public void onDeath(PlayerDeathEvent event) {
         Player player = event.getEntity();

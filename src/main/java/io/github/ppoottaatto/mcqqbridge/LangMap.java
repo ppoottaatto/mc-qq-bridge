@@ -26,8 +26,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * 中文语言映射（对应 KubeJS 脚本里的 ZH_CN_MAP / MOD_LANG_CACHE 与各类名字解析函数）。
- * 内置 zh_cn.json 与 KubeJS 版的 kubejs/zh_cn.json 完全一致。
+ * 中文语言映射：负责物品 / 实体 / 成就 / 死亡消息的本地化名称解析。
+ * 内置 zh_cn.json 为 Minecraft 26.4.1 原版简体中文语言文件。
  */
 public final class LangMap {
 
@@ -81,12 +81,12 @@ public final class LangMap {
 
     // ------------------------------------------------------------- map lookup
 
-    /** 对应 JS 的 ZH_CN_MAP[key]。 */
+    /** 查主语言表。 */
     public String get(String key) {
         return key == null ? null : map.get(key);
     }
 
-    /** 对应 JS 的 getModLangMap(modid)：读取 <modLangDir>/<modid>/lang/zh_cn.json，只加载一次。 */
+    /** 读取 <modLangDir>/<modid>/lang/zh_cn.json，每个 modid 只加载一次。 */
     private Map<String, String> getModLangMap(String modid) {
         if (modLangDir == null || modid == null || modid.isEmpty()) {
             return null;
@@ -114,7 +114,7 @@ public final class LangMap {
 
     // -------------------------------------------------------- id & name utils
 
-    /** 与 JS beautifyId 完全一致：截掉命名空间，把 _ . - 换成空格，驼峰断词并首字母大写。 */
+    /** 美化注册名：截掉命名空间，把 _ . - 换成空格，驼峰断词并首字母大写。 */
     public static String beautifyId(String id) {
         if (id == null) {
             return "";
@@ -161,7 +161,7 @@ public final class LangMap {
         return String.valueOf(num);
     }
 
-    /** 对应 JS getItemCNName：用注册名查表，找不到返回空字符串。 */
+    /** 用注册名（如 minecraft:diamond_sword）查表中文名，找不到返回空字符串。 */
     public String lookupItemCnName(String itemId) {
         if (itemId == null || itemId.isEmpty()) {
             return "";
@@ -197,7 +197,7 @@ public final class LangMap {
         return modVal != null ? modVal : "";
     }
 
-    /** 对应 JS resolveItemCNName（传入注册名，如 minecraft:diamond_sword）。 */
+    /** 解析物品中文名：先查表，查不到退化为美化后的注册名。 */
     public String resolveItemName(String itemId) {
         if (itemId == null || itemId.isEmpty()) {
             return "";
@@ -210,7 +210,7 @@ public final class LangMap {
         return beautifyId(s.contains(":") ? s.substring(s.indexOf(':') + 1) : s);
     }
 
-    /** 对应 JS resolveItemCNName + getItemDisplayName：优先查表，其次用物品展示名（含中文时）。 */
+    /** 解析物品中文名：优先查表，其次用物品展示名（含中文时）。 */
     public String resolveItemName(ItemStack stack) {
         if (stack == null || stack.getType().isAir()) {
             return "";
@@ -235,7 +235,7 @@ public final class LangMap {
         return beautifyId(path);
     }
 
-    /** 对应 JS getAttackerName 中的实体名解析。 */
+    /** 解析实体中文名（玩家直接用玩家名）。 */
     public String resolveEntityName(Entity entity) {
         if (entity == null) {
             return "";
@@ -266,7 +266,7 @@ public final class LangMap {
         return beautifyId(typeStr);
     }
 
-    /** 对应 JS lookupAdvancementName（额外补了原版真实的 advancements.<path>.title 键，使原版成就也能显示中文）。 */
+    /** 查成就中文名：按原版语言的 advancements.<path>.title 键匹配。 */
     public String lookupAdvancementName(String ns, String path) {
         if (path == null || path.isEmpty()) {
             return "";
@@ -296,7 +296,7 @@ public final class LangMap {
 
     // --------------------------------------------------------- death messages
 
-    /** 对应 JS formatTemplate。%1$s=死者，%2$s=攻击者，%3$s=武器。 */
+    /** 套用死亡消息模板：%1$s=死者，%2$s=攻击者，%3$s=武器。 */
     public static String formatTemplate(String tpl, String victim, String attacker, String item) {
         String r = String.valueOf(tpl);
         r = r.replace("%1$s", victim == null ? "" : victim);
@@ -311,7 +311,7 @@ public final class LangMap {
         return r.trim();
     }
 
-    /** 对应 JS lookupDeathTemplate。查不到返回空字符串。 */
+    /** 查死亡消息模板（death.attack.*，含 .player/.item 变体），查不到返回空字符串。 */
     public String lookupDeathTemplate(String msgId, String victim, String attacker, String item) {
         if (msgId == null || msgId.isEmpty()) {
             return "";

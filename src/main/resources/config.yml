@@ -1,18 +1,19 @@
 # MCQQBridge 配置文件（中文注释）
-# 本插件复现 KubeJS messagetoqq.js 的功能（不含 /iteminhand），
-# 把聊天 / 进服 / 退服 / 成就 / 死亡消息写入 outbox JSON，由 AstrBot 的 astrbot_plugin_mc_bridge 转发到 QQ 群。
+# 本插件把服务端的聊天 / 进服 / 退服 / 成就 / 死亡消息写入 outbox JSON，
+# 由机器人侧的读取器（如 AstrBot 的 astrbot_plugin_mc_bridge）轮询并转发到 QQ 群。
 
 # outbox JSON 文件路径。
-# 相对路径基于服务端根目录解析；AstrBot 桥接插件配置里的 outbox_path 必须与此处指向同一个文件。
+# 相对路径基于服务端根目录解析；机器人侧读取器必须与此处指向同一个文件。
 # 默认：plugins/MCQQBridge/qq_outbox.json（即服务端目录下的 plugins/MCQQBridge/qq_outbox.json）
 outbox-path: plugins/MCQQBridge/qq_outbox.json
 
 # 中文语言表文件路径。
-# 留空 = 使用插件内置的 zh_cn.json（与 KubeJS 版的 kubejs/zh_cn.json 相同）。
-# 如需替换为自定义词条，可填写外部 zh_cn.json 的路径（相对路径基于服务端根目录）。
+# 留空 = 使用插件内置的 zh_cn.json（Minecraft 26.4.1 原版简体中文语言文件）。
+# 如需替换为自定义词条，可填写外部语言文件路径（格式与原版语言文件相同，
+# 相对路径基于服务端根目录）。
 lang-file: ""
 
-# （可选）模组语言目录，对应 KubeJS 的 kubejs/assets 目录结构：
-# 设置后会按 <mod-lang-dir>/<modid>/lang/zh_cn.json 查找模组物品/实体/成就的额外中文名。
+# （可选）额外语言目录：
+# 设置后会按 <mod-lang-dir>/<modid>/lang/zh_cn.json 查找模组内容的额外中文名。
 # 留空 = 不启用（纯 Paper/Leaf 服没有模组，一般留空即可）。
 mod-lang-dir: ""
