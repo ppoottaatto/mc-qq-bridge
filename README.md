@@ -64,4 +64,4 @@ mvn -B package
 
 ## 许可证
 
-[MIT](LICENSE)
+本项目以 [LGPL-3.0-only](LICENSE) 发布，详见 [NOTICE](NOTICE)。

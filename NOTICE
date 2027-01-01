@@ -1,0 +1,15 @@
+MCQQBridge — GNU Lesser General Public License v3.0 (LGPL-3.0-only)
+
+This project is licensed under LGPL-3.0-only.
+
+  LICENSE        the GNU Lesser General Public License, version 3
+  GPL-3.0.txt    the GNU General Public License, version 3
+
+LGPLv3 is the GPLv3 plus additional permissions, and it incorporates the GPLv3
+terms by reference (see the first paragraph of LICENSE). Section 4(b) therefore
+requires that a copy of the GNU GPL accompany the library, which is why
+GPL-3.0.txt is part of this repository.
+
+GPL-3.0.txt keeps that name on purpose: license detection only looks at files
+called LICENSE / COPYING and the like, so the repository keeps reporting a
+single LGPL-3.0 license instead of two.
